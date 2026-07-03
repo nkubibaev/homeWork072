@@ -1,4 +1,5 @@
-import { Box, Typography } from "@mui/material";
+import {Box, Paper, Typography} from "@mui/material";
+import DishForm from "../../../components/DishForm/DishForm.tsx";
 
 const DishFormPage = () => {
     return (
@@ -7,9 +8,9 @@ const DishFormPage = () => {
                 Add new dish
             </Typography>
 
-            <Typography color="text.secondary">
-                Здесь будет форма добавления блюда.
-            </Typography>
+            <Paper sx={{ p: 3, maxWidth: 600 }}>
+                <DishForm />
+            </Paper>
         </Box>
     );
 };
