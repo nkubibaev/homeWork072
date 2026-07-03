@@ -1,4 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
+import { NavLink } from "react-router-dom";
 
 const DishesPage = () => {
     return (
@@ -15,7 +16,7 @@ const DishesPage = () => {
                     Dishes
                 </Typography>
 
-                <Button variant="contained">
+                <Button component={NavLink} to="/admin/dishes/new" variant="contained">
                     Add new dish
                 </Button>
             </Box>

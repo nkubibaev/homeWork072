@@ -7,7 +7,7 @@ const AdminLayout = () => {
             <AppBar position="static" color="inherit" elevation={1}>
                 <Toolbar>
                     <Typography variant="h5" sx={{ flexGrow: 1, fontWeight: 700 }}>
-                        Pizza Admin
+                        Aibaan Pizza Admin
                     </Typography>
 
                     <Button component={NavLink} to="/admin/dishes" color="inherit">
