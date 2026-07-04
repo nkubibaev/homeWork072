@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
     AppBar,
     Box,
@@ -15,10 +15,13 @@ import {
 import useDishesStore from "../../store/dishesStore";
 import Spinner from "../../components/Spinner/Spinner";
 import useCartStore from "../../store/cartStore";
+import CheckoutModal from "../../components/CheckoutModal/CheckoutModal";
 
 const HomePage = () => {
     const { dishes, loading, fetchDishes } = useDishesStore();
-    const { addDish, getCartItems, getTotalPrice } = useCartStore();
+    const { addDish, removeDish, getCartItems, getTotalPrice } = useCartStore();
+
+    const [modalOpen, setModalOpen] = useState(false);
 
     const cartItems = getCartItems();
     const totalPrice = getTotalPrice();
@@ -26,6 +29,14 @@ const HomePage = () => {
     useEffect(() => {
         void fetchDishes();
     }, [fetchDishes]);
+
+    const openModal = () => {
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+    };
 
     return (
         <Box>
@@ -99,11 +110,24 @@ const HomePage = () => {
                         Order total: {totalPrice} KGS
                     </Typography>
 
-                    <Button variant="contained" disabled={!cartItems.length}>
+                    <Button
+                        variant="contained"
+                        disabled={!cartItems.length}
+                        onClick={openModal}
+                    >
                         Checkout
                     </Button>
                 </Paper>
             </Container>
+
+            <CheckoutModal
+                open={modalOpen}
+                cartItems={cartItems}
+                totalPrice={totalPrice}
+                onClose={closeModal}
+                onDelete={removeDish}
+                onOrder={() => console.log("order")}
+            />
         </Box>
     );
 };
