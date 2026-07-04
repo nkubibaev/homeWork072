@@ -8,7 +8,12 @@ const emptyDish: Dish = {
     image: "",
 };
 
-const DishForm = () => {
+interface Props {
+    onSubmit: (dish: Dish) => Promise<void>;
+    isSaving: boolean;
+}
+
+const DishForm = ({ onSubmit, isSaving }: Props) => {
     const [dish, setDish] = useState<Dish>(emptyDish);
 
     const changeDish = (e: ChangeEvent<HTMLInputElement>) => {
@@ -20,10 +25,10 @@ const DishForm = () => {
         }));
     };
 
-    const submitForm = (e: SubmitEvent<HTMLFormElement>) => {
+    const submitForm = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        console.log(dish);
+        await onSubmit(dish);
     };
 
     return (
@@ -59,8 +64,8 @@ const DishForm = () => {
                 sx={{ mb: 3 }}
             />
 
-            <Button type="submit" variant="contained">
-                Add
+            <Button type="submit" variant="contained" disabled={isSaving}>
+                {isSaving ? "Saving..." : "Add"}
             </Button>
         </Box>
     );
