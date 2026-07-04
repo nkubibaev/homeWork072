@@ -2,19 +2,26 @@ import { useEffect } from "react";
 import {
     AppBar,
     Box,
+    Button,
     Card,
     CardActionArea,
     CardContent,
     CardMedia,
     Container,
+    Paper,
     Toolbar,
     Typography,
 } from "@mui/material";
 import useDishesStore from "../../store/dishesStore";
 import Spinner from "../../components/Spinner/Spinner";
+import useCartStore from "../../store/cartStore";
 
 const HomePage = () => {
     const { dishes, loading, fetchDishes } = useDishesStore();
+    const { addDish, getCartItems, getTotalPrice } = useCartStore();
+
+    const cartItems = getCartItems();
+    const totalPrice = getTotalPrice();
 
     useEffect(() => {
         void fetchDishes();
@@ -41,7 +48,7 @@ const HomePage = () => {
                     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                         {dishes.map((dish) => (
                             <Card key={dish.id}>
-                                <CardActionArea>
+                                <CardActionArea onClick={() => addDish(dish)}>
                                     <Box sx={{ display: "flex", alignItems: "center" }}>
                                         <CardMedia
                                             component="img"
@@ -73,11 +80,29 @@ const HomePage = () => {
 
                         {!dishes.length && (
                             <Typography color="text.secondary">
-                                Menu is still empty.
+                                Menu is still empty
                             </Typography>
                         )}
                     </Box>
                 )}
+
+                <Paper
+                    sx={{
+                        mt: 3,
+                        p: 2,
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                    }}
+                >
+                    <Typography sx={{ fontWeight: 700 }}>
+                        Order total: {totalPrice} KGS
+                    </Typography>
+
+                    <Button variant="contained" disabled={!cartItems.length}>
+                        Checkout
+                    </Button>
+                </Paper>
             </Container>
         </Box>
     );

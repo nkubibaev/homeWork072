@@ -11,3 +11,11 @@ export interface DishWithId extends Dish {
 export interface DishesList {
     [id: string]: Dish;
 }
+
+export interface CartItem extends DishWithId {
+    amount: number;
+}
+
+export interface Cart {
+    [id: string]: CartItem;
+}
