@@ -5,7 +5,7 @@ import useDishesStore from "../../../store/dishesStore";
 import Spinner from "../../../components/Spinner/Spinner";
 
 const DishesPage = () => {
-    const { dishes, loading, fetchDishes } = useDishesStore();
+    const { dishes, loading, deleting, fetchDishes, deleteDish } = useDishesStore();
 
     useEffect(() => {
         void fetchDishes();
@@ -35,12 +35,24 @@ const DishesPage = () => {
             ) : (
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                     {dishes.map((dish) => (
-                        <Card key={dish.id} sx={{ display: "flex", alignItems: "center" }}>
+                        <Card
+                            key={dish.id}
+                            sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                p: 1,
+                            }}
+                        >
                             <CardMedia
                                 component="img"
                                 image={dish.image}
                                 alt={dish.title}
-                                sx={{ width: 130, height: 100, objectFit: "cover" }}
+                                sx={{
+                                    width: 130,
+                                    height: 100,
+                                    objectFit: "cover",
+                                    borderRadius: 1,
+                                }}
                             />
 
                             <CardContent sx={{ flexGrow: 1 }}>
@@ -52,6 +64,25 @@ const DishesPage = () => {
                                     {dish.price} KGS
                                 </Typography>
                             </CardContent>
+
+                            <Box sx={{ display: "flex", gap: 1, pr: 2 }}>
+                                <Button
+                                    component={NavLink}
+                                    to={`/admin/dishes/${dish.id}/edit`}
+                                    variant="outlined"
+                                >
+                                    Edit
+                                </Button>
+
+                                <Button
+                                    variant="outlined"
+                                    color="error"
+                                    disabled={deleting === dish.id}
+                                    onClick={() => void deleteDish(dish.id)}
+                                >
+                                    {deleting === dish.id ? "Deleting..." : "Delete"}
+                                </Button>
+                            </Box>
                         </Card>
                     ))}
 
