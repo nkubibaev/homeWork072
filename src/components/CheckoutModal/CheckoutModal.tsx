@@ -15,6 +15,7 @@ interface Props {
     open: boolean;
     cartItems: CartItem[];
     totalPrice: number;
+    ordering: boolean;
     onClose: () => void;
     onDelete: (id: string) => void;
     onOrder: () => void;
@@ -24,6 +25,7 @@ const CheckoutModal = ({
                            open,
                            cartItems,
                            totalPrice,
+                           ordering,
                            onClose,
                            onDelete,
                            onOrder,
@@ -57,6 +59,7 @@ const CheckoutModal = ({
                             <Button
                                 color="error"
                                 variant="outlined"
+                                disabled={ordering}
                                 onClick={() => onDelete(item.id)}
                             >
                                 Delete
@@ -77,16 +80,16 @@ const CheckoutModal = ({
             </DialogContent>
 
             <DialogActions>
-                <Button onClick={onClose}>
+                <Button onClick={onClose} disabled={ordering}>
                     Cancel
                 </Button>
 
                 <Button
                     variant="contained"
-                    disabled={!cartItems.length}
+                    disabled={!cartItems.length || ordering}
                     onClick={onOrder}
                 >
-                    Order
+                    {ordering ? "Ordering..." : "Order"}
                 </Button>
             </DialogActions>
         </Dialog>

@@ -19,3 +19,7 @@ export interface CartItem extends DishWithId {
 export interface Cart {
     [id: string]: CartItem;
 }
+
+export interface Order {
+    [dishId: string]: number;
+}

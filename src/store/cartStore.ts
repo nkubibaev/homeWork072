@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Cart, CartItem, DishWithId } from "../types";
+import type { Cart, CartItem, DishWithId, Order } from "../types";
 
 interface CartState {
     cart: Cart;
@@ -8,6 +8,7 @@ interface CartState {
     clearCart: () => void;
     getCartItems: () => CartItem[];
     getTotalPrice: () => number;
+    createOrder: () => Order;
 }
 
 const useCartStore = create<CartState>((set, get) => ({
@@ -68,6 +69,16 @@ const useCartStore = create<CartState>((set, get) => ({
         return Object.values(get().cart).reduce((sum, item) => {
             return sum + item.price * item.amount;
         }, 0);
+    },
+
+    createOrder: () => {
+        const order: Order = {};
+
+        Object.values(get().cart).forEach((item) => {
+            order[item.id] = item.amount;
+        });
+
+        return order;
     },
 }));
 

@@ -16,10 +16,21 @@ import useDishesStore from "../../store/dishesStore";
 import Spinner from "../../components/Spinner/Spinner";
 import useCartStore from "../../store/cartStore";
 import CheckoutModal from "../../components/CheckoutModal/CheckoutModal";
+import useOrdersStore from "../../store/ordersStore";
 
 const HomePage = () => {
     const { dishes, loading, fetchDishes } = useDishesStore();
-    const { addDish, removeDish, getCartItems, getTotalPrice } = useCartStore();
+
+    const {
+        addDish,
+        removeDish,
+        clearCart,
+        getCartItems,
+        getTotalPrice,
+        createOrder,
+    } = useCartStore();
+
+    const { ordering, createOrder: sendOrder } = useOrdersStore();
 
     const [modalOpen, setModalOpen] = useState(false);
 
@@ -36,6 +47,15 @@ const HomePage = () => {
 
     const closeModal = () => {
         setModalOpen(false);
+    };
+
+    const orderPizza = async () => {
+        const order = createOrder();
+
+        await sendOrder(order);
+
+        clearCart();
+        closeModal();
     };
 
     return (
@@ -124,9 +144,10 @@ const HomePage = () => {
                 open={modalOpen}
                 cartItems={cartItems}
                 totalPrice={totalPrice}
+                ordering={ordering}
                 onClose={closeModal}
                 onDelete={removeDish}
-                onOrder={() => console.log("order")}
+                onOrder={() => void orderPizza()}
             />
         </Box>
     );
