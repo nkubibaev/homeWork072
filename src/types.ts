@@ -23,3 +23,12 @@ export interface Cart {
 export interface Order {
     [dishId: string]: number;
 }
+
+export interface OrdersList {
+    [orderId: string]: Order;
+}
+
+export interface OrderWithId {
+    id: string;
+    dishes: Order;
+}
